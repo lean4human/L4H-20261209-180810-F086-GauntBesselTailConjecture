@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Using Ioi at 0 and x represents the same integrals because inclusion of a single finite endpoint does not change a Lebesgue integral.",
+      "clause": "bessel-k-and-tail",
+      "conclusion": "The definitions specify exactly the K function and the weighted upper tail used in the statements about strictness, sharpness and equality.",
+      "definitions": "The kernel is exp(−z cosh u) times cosh(ru). The tail integrates t to the power −ν times K of order ν+n, using the Lean tail argument p := ν+n.",
+      "dependencies": "The standard kernel is stated in Appendix B, p. 15. The positive-argument real power realizes the reciprocal t to the power ν from (2.17).",
+      "hypotheses": "Positive x ensures positive t throughout the weighted tail, and the kernel is evaluated at positive z. Orders can have either sign.",
+      "nonvacuity": "For example, real order zero and argument one give the positive-argument kernel, and the tail with n = ν = 0 at x = 1 uses that family on t > 1.",
+      "quantifiers": "The definitions take real order and argument inputs, with the manuscript restricting K to z > 0 and the tail to x > 0.",
+      "scope_and_credit": "Gaunt uses the standard K representation and weights the tail in (2.17). The local names and use of Mathlib set integrals are formalization choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ν = 1−n+√(2(1−n)), the square root is zero and both shifts coincide. The two-element set notation still excludes that single value.",
+      "clause": "order-shifts",
+      "conclusion": "The resulting Bessel orders ν+n−α and ν+n−α′ are opposite, so the symmetry of K gives the same pointwise bound.",
+      "definitions": "Both shifts use the radicand (ν+n)²−2ν−1. The unprimed shift subtracts its square root and the primed shift adds it.",
+      "dependencies": "The shift formulas use Real.sqrt. The equality of the two point values follows from Gaunt’s order symmetry (B.34), also reflected in the even cosh kernel.",
+      "hypotheses": "With c = 1−n > 0, the radicand is (ν−c)²−2c. The inclusive lower bound on ν makes this quantity nonnegative.",
+      "nonvacuity": "For n = 0 and ν = 3 the radicand equals two, giving two real and distinct shift values in the stated range.",
+      "quantifiers": "The manuscript defines both shifts for each admissible real pair (ν,n). Lean defines real-valued functions and restricts their use in the inequality clauses.",
+      "scope_and_credit": "These are the two shifts in Gaunt’s Conjecture 2.4 on p. 7. Their equality of point values explains the sharpness formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality remains strict at the equality case of the ν threshold. The separate n = 1 identity handles the excluded n boundary.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The weighted point value is strictly smaller than the tail. Lean puts the point value on the left of its strict less-than comparison.",
+      "definitions": "Substituting p = ν+n in gauntBesselTail gives the source tail, and subtracting gauntBesselAlpha ν n from ν+n gives the source point order.",
+      "dependencies": "The formulation uses the positive-argument K integral, the unprimed square-root shift and the real power with exponent −ν.",
+      "hypotheses": "The antecedents are n < 1, 1−n+√(2(1−n)) ≤ ν, and 0 < x, with no further sign or integrality restrictions.",
+      "nonvacuity": "The choice n = 0, ν = 3, x = 1 meets all three antecedents of the universal implication.",
+      "quantifiers": "For each admissible real pair n,ν, the strict inequality is required for every real x > 0, matching the universal binder in (2.17).",
+      "scope_and_credit": "Gaunt posed (2.17) in 2018 as part of Conjecture 2.4. His earlier (2.6) proves a lower bound using a shift of two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the shifts coincide the set exclusion applies once. At y the failure is a strict inequality in the direction tail < candidate.",
+      "clause": "order-sharpness",
+      "conclusion": "Either the candidate point value is strictly below the stated bound everywhere or it strictly exceeds the tail at a positive witness.",
+      "definitions": "The candidate point value has Bessel order ν+n−β and the same weight as the proposed bound. The comparison bound uses the unprimed shift.",
+      "dependencies": "The two alternative shifts give the same point value by (B.34). The source’s either-or statement becomes Lean Or with the indicated binders.",
+      "hypotheses": "Both shifts are excluded by set membership. The real β has no other restriction, and n and ν satisfy the same hypotheses as in (2.17).",
+      "nonvacuity": "For n = 0 and ν = 3, the choices β = 3 and β = 0 both avoid the two shifts and yield absolute candidate orders zero and three.",
+      "quantifiers": "After fixing admissible n and ν and any allowed real β, the first branch ranges over every x > 0 and the second permits some y > 0 depending on β.",
+      "scope_and_credit": "Gaunt states this optimality criterion immediately after (2.17). Remark 2.5 sketches its asymptotic motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative orders, zero order and positive orders all enter this equality. Its argument stays strictly positive.",
+      "clause": "n-one-equality",
+      "conclusion": "The weighted tail of K of order ν+1 from x to infinity equals the weighted point value of K of order ν at x.",
+      "definitions": "The tail has order ν+1 in its integrand. The point value has order ν, equivalent to the order |ν| at n = 1 by (B.34).",
+      "dependencies": "Gaunt evaluates the tail in Theorem 2.1(ii), using (B.38). The evenness in (B.34) identifies K at ν and at |ν|.",
+      "hypotheses": "The equality clause fixes n = 1 and assumes x > 0. The source expressly removes the order threshold for this clause.",
+      "nonvacuity": "For ν = 0 and x = 1, the equality is a comparison of the tail of K of order one with the point value of K of order zero.",
+      "quantifiers": "The source explicitly allows all real ν at n = 1. Lean quantifies over both real ν and every positive real x.",
+      "scope_and_credit": "The proof of Theorem 2.1(ii) on p. 4 earns Gaunt credit for the equality, which he includes in the wording of Conjecture 2.4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da6cd0eaecd8c731c95daf6444a8590a1f8e79bea4ce509653609e71eca5a33d",
+  "repository": "lean4human/L4H-20261209-180810-F086-GauntBesselTailConjecture",
+  "reviewer_operation": "site-review-zH5rLPjDlgHqI-afunK_Pt6p_egzyChdzo0oFPquG9k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete p. 7 text of Conjecture 2.4 to the frozen manuscript and all three conjuncts of wishpool_target_prop. The source gives both shifts, a universal strict comparison, the full sharpness disjunction with the two shifts excluded, and the equality at n = 1 for all real orders. Appendix B supplies the K representation and order symmetry, and the proof of Theorem 2.1(ii) supplies the equality. This accounts for each definition, hypothesis and conclusion of the registered conjecture.",
+  "source_digest": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real order $r$ and $z>0$, let $K_r(z)$ be the modified Bessel function of the second kind. For real $n,\\nu$ and $x>0$, define the weighted tail by $T_{n,\\nu}(x)$ below.\n\n$$\nK_r(z)=\\int_0^\\infty e^{-z\\cosh u}\\cosh(ru)\\,du,\n\\qquad T_{n,\\nu}(x)=\\int_x^\\infty t^{-\\nu}K_{\\nu+n}(t)\\,dt.\n$$",
+      "id": "bessel-k-and-tail",
+      "lean_fragment": "/-- The modified Bessel function of the second kind on positive arguments. -/\nnoncomputable def gauntBesselK (r z : ℝ) : ℝ :=\n  ∫ u in Ioi 0, exp (-z * cosh u) * cosh (r * u)\n\nnoncomputable def gauntBesselAlpha (ν n : ℝ) : ℝ :=\n  ν + n - sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n\nnoncomputable def gauntBesselAlphaPrime (ν n : ℝ) : ℝ :=\n  ν + n + sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n\nnoncomputable def gauntBesselTail (ν p x : ℝ) : ℝ :=\n  ∫ t in Ioi x, t ^ (-ν) * gauntBesselK p t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n<1$ and $\\nu\\ge 1-n+\\sqrt{2(1-n)}$, define the two shifts by\n\n$$\n\\alpha_{\\nu,n}=\\nu+n-\\sqrt{(\\nu+n)^2-2\\nu-1},\n\\qquad\n\\alpha'_{\\nu,n}=\\nu+n+\\sqrt{(\\nu+n)^2-2\\nu-1}.\n$$",
+      "id": "order-shifts",
+      "lean_fragment": "noncomputable def gauntBesselAlpha (ν n : ℝ) : ℝ :=\n  ν + n - sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n\nnoncomputable def gauntBesselAlphaPrime (ν n : ℝ) : ℝ :=\n  ν + n + sqrt ((ν + n) ^ 2 - 2 * ν - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $n<1$ and $\\nu\\ge 1-n+\\sqrt{2(1-n)}$, prove the strict bound for every $x>0$.\n\n$$\nT_{n,\\nu}(x)>x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x).\n$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "(∀ n ν : ℝ, n < 1 → 1 - n + sqrt (2 * (1 - n)) ≤ ν → ∀ x : ℝ, 0 < x →\n    x ^ (-ν) * gauntBesselK (ν + n - gauntBesselAlpha ν n) x <\n      gauntBesselTail ν (ν + n) x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound is sharp in the Bessel order. The identity $K_{-r}(x)=K_r(x)$ gives the same bound with $\\alpha'_{\\nu,n}$. For every real $\\beta\\notin\\{\\alpha_{\\nu,n},\\alpha'_{\\nu,n}\\}$, either\n\n$$\nx^{-\\nu}K_{\\nu+n-\\beta}(x)\n<x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\n$$\n\nholds for all $x>0$, or there is some $y>0$ for which\n\n$$\nT_{n,\\nu}(y)<y^{-\\nu}K_{\\nu+n-\\beta}(y).\n$$",
+      "id": "order-sharpness",
+      "lean_fragment": "(∀ n ν : ℝ, n < 1 → 1 - n + sqrt (2 * (1 - n)) ≤ ν → ∀ β : ℝ,\n    β ∉ ({gauntBesselAlpha ν n, gauntBesselAlphaPrime ν n} : Set ℝ) →\n    (∀ x : ℝ, 0 < x → x ^ (-ν) * gauntBesselK (ν + n - β) x <\n      x ^ (-ν) * gauntBesselK (ν + n - gauntBesselAlpha ν n) x) ∨\n    (∃ y : ℝ, 0 < y ∧ gauntBesselTail ν (ν + n) y <\n      y ^ (-ν) * gauntBesselK (ν + n - β) y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=1$, prove the equality for every real $\\nu$ and every $x>0$.\n\n$$\nT_{1,\\nu}(x)=x^{-\\nu}K_\\nu(x).\n$$",
+      "id": "n-one-equality",
+      "lean_fragment": "(∀ ν x : ℝ, 0 < x → gauntBesselTail ν (ν + 1) x = x ^ (-ν) * gauntBesselK ν x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the strict lower bound, order sharpness and the equality at n = 1 as one proposition over the real numbers, using the paper’s integral representation of K.",
+      "credit": "Robert E. Gaunt posed Conjecture 2.4 in arXiv:1806.00524v2, p. 7. His proof of Theorem 2.1(ii), p. 4, derives the equality at n = 1. The TrureTuring contributors prove the complete conjunction in the pinned declaration.",
+      "motivation": "The conjecture seeks the sharp absolute order for a one-term lower bound on the weighted upper tail of the modified Bessel function of the second kind, uniformly in the positive argument.",
+      "statement": "For every real $n<1$ and $\\nu\\ge 1-n+\\sqrt{2(1-n)}$, prove the strict bound for every $x>0$.\n\n$$\nT_{n,\\nu}(x)>x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x).\n$$\n\nThe bound is sharp in the Bessel order. The identity $K_{-r}(x)=K_r(x)$ gives the same bound with $\\alpha'_{\\nu,n}$. For every real $\\beta\\notin\\{\\alpha_{\\nu,n},\\alpha'_{\\nu,n}\\}$, either\n\n$$\nx^{-\\nu}K_{\\nu+n-\\beta}(x)\n<x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\n$$\n\nholds for all $x>0$, or there is some $y>0$ for which\n\n$$\nT_{n,\\nu}(y)<y^{-\\nu}K_{\\nu+n-\\beta}(y).\n$$\n\nAt $n=1$, prove the equality for every real $\\nu$ and every $x>0$.\n\n$$\nT_{1,\\nu}(x)=x^{-\\nu}K_\\nu(x).\n$$",
+      "title": "Gaunt’s Conjecture 2.4 on the sharp weighted Bessel K tail bound"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标按论文的 K 函数积分表示，将严格下界、阶数最优性和 n = 1 的等式写成一个实数命题。",
+      "credit": "Robert E. Gaunt 在 arXiv:1806.00524v2 第 7 页提出猜想 2.4，并在第 4 页定理 2.1(ii) 的证明中导出 n = 1 的等式。TrureTuring 贡献者在固定声明中证明完整合取。",
+      "motivation": "该猜想寻找第二类修正贝塞尔函数加权尾积分的一项式下界所能采用的最大绝对阶数，要求下界对所有正自变量同时成立。",
+      "statement": "对任意实数 $n<1$ 和 $\\nu\\ge 1-n+\\sqrt{2(1-n)}$，证明对每个 $x>0$ 都有严格下界。\n\n$$\nT_{n,\\nu}(x)>x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x).\n$$\n\n该下界所用的贝塞尔函数阶数是最优的。由 $K_{-r}(x)=K_r(x)$，用 $\\alpha'_{\\nu,n}$ 得到同一下界。对任意实数 $\\beta\\notin\\{\\alpha_{\\nu,n},\\alpha'_{\\nu,n}\\}$，以下两种情形至少成立其一。\n\n$$\nx^{-\\nu}K_{\\nu+n-\\beta}(x)\n<x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\n$$\n\n对所有 $x>0$ 都成立，或存在 $y>0$ 使得\n\n$$\nT_{n,\\nu}(y)<y^{-\\nu}K_{\\nu+n-\\beta}(y).\n$$\n\n在 $n=1$ 时，证明对所有实数 $\\nu$ 和所有 $x>0$ 都有等式。\n\n$$\nT_{1,\\nu}(x)=x^{-\\nu}K_\\nu(x).\n$$",
+      "title": "Gaunt 关于加权贝塞尔 K 尾积分最优下界的猜想 2.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180810-F086-GauntBesselTailConjecture",
+  "review_scope": {
+    "boundary_cases": "The inclusive ν threshold permits a zero radicand and then the shifts coincide. The separate n = 1 equality allows negative, zero and positive orders. The x and y hypotheses both exclude zero.",
+    "correspondence": {
+      "conclusion": "The target is a conjunction of a strict global lower bound, a universal-or-existential sharpness statement for every other real shift, and the global n = 1 equality.",
+      "correspondence": "Lean writes the strict lower bound with the smaller side first. Multiplication by the real power with exponent −ν expresses division by the positive argument raised to ν. The set of excluded shifts has the two source formulas.",
+      "definitions": "Appendix B, p. 15, supplies the hyperbolic integral for K, and (2.17) supplies the weighted tail. The same two square-root shift formulas precede and follow (2.17).",
+      "hypotheses": "The two inequality clauses use real n < 1 and real ν at or above 1 − n + √(2(1 − n)). The equality uses real ν with no threshold. All argument variables are positive.",
+      "reviewer": "site-review-zH5rLPjDlgHqI-afunK_Pt6p_egzyChdzo0oFPquG9k",
+      "scope": "The target covers the entire Conjecture 2.4. Remark 2.5 proposes a derivative inequality toward (2.17), and Open Problem 2.10 concerns an exponentially weighted first-kind integral on (0,x). Both have separate source locators.",
+      "source_statement": "Conjecture 2.4, p. 7, contains (2.17), the sharpness paragraph and the n = 1 equality for all real orders. The English frozen manuscript includes all three."
+    },
+    "dependencies": "The target uses Mathlib real square roots, real powers and Lebesgue set integrals with the constants in Appendix B. The fixed proof cites TrureTuring as a separate theorem of the same proposition.",
+    "domains": "All parameters and arguments are real. The Bessel integral uses u > 0, the tail uses t > x, and the three clauses restrict each argument or witness to be positive. The integration endpoints have zero measure.",
+    "nonvacuity": "Taking n = 0, ν = 3 and x = 1 satisfies the strict-bound hypotheses. At those parameters β = 0 lies outside the shift set. The equality clause includes ν = 0 and x = 1.",
+    "preparer": "site-publication-3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
+    "reviewer": "site-review-zH5rLPjDlgHqI-afunK_Pt6p_egzyChdzo0oFPquG9k",
+    "source_sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840",
+    "target_digest": "799466d9350b8c13f7c30050b586f4637cbb62af52c328417ca43aa0cddf3a0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert E. Gaunt"
+    ],
+    "locator": "arXiv:1806.00524v2, §2, manuscript and PDF p. 7, Conjecture 2.4, equation (2.17) and the sharpness paragraph immediately after it.",
+    "path": "README.md",
+    "prior_credit": "Gaunt derives the equality at n = 1 in the proof of Theorem 2.1(ii), p. 4, using (B.38). Remark 2.5 on p. 7 sketches the asymptotic argument for the proposed sharp order.",
+    "revision": "3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
+    "sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840"
+  },
+  "source_digest": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840",
+  "sources": {
+    "README.md": {
+      "sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Real Set MeasureTheory\n\n/-- The modified Bessel function of the second kind on positive arguments. -/\nnoncomputable def gauntBesselK (r z : ℝ) : ℝ :=\n  ∫ u in Ioi 0, exp (-z * cosh u) * cosh (r * u)\n\nnoncomputable def gauntBesselAlpha (ν n : ℝ) : ℝ :=\n  ν + n - sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n\nnoncomputable def gauntBesselAlphaPrime (ν n : ℝ) : ℝ :=\n  ν + n + sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n\nnoncomputable def gauntBesselTail (ν p x : ℝ) : ℝ :=\n  ∫ t in Ioi x, t ^ (-ν) * gauntBesselK p t\n\n/-- Gaunt, Conjecture 2.4, including sharpness and the identity at n = 1. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n ν : ℝ, n < 1 → 1 - n + sqrt (2 * (1 - n)) ≤ ν → ∀ x : ℝ, 0 < x →\n    x ^ (-ν) * gauntBesselK (ν + n - gauntBesselAlpha ν n) x <\n      gauntBesselTail ν (ν + n) x) ∧\n  (∀ n ν : ℝ, n < 1 → 1 - n + sqrt (2 * (1 - n)) ≤ ν → ∀ β : ℝ,\n    β ∉ ({gauntBesselAlpha ν n, gauntBesselAlphaPrime ν n} : Set ℝ) →\n    (∀ x : ℝ, 0 < x → x ^ (-ν) * gauntBesselK (ν + n - β) x <\n      x ^ (-ν) * gauntBesselK (ν + n - gauntBesselAlpha ν n) x) ∨\n    (∃ y : ℝ, 0 < y ∧ gauntBesselTail ν (ν + n) y <\n      y ^ (-ν) * gauntBesselK (ν + n - β) y)) ∧\n  (∀ ν x : ℝ, 0 < x → gauntBesselTail ν (ν + 1) x = x ^ (-ν) * gauntBesselK ν x)\n",
+    "state": "preparing",
+    "target_digest": "799466d9350b8c13f7c30050b586f4637cbb62af52c328417ca43aa0cddf3a0a"
+  },
+  "target_id": "proposition"
+}
