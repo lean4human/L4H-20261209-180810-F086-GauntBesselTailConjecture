@@ -24,6 +24,30 @@
           "value": "该猜想确定了能在所有正自变量上给出加权尾积分下界的最大贝塞尔函数绝对阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The inclusive ν threshold permits a zero radicand and then the shifts coincide. The separate n = 1 equality allows negative, zero and positive orders. The x and y hypotheses both exclude zero.",
+        "correspondence": {
+          "conclusion": "The target is a conjunction of a strict global lower bound, a universal-or-existential sharpness statement for every other real shift, and the global n = 1 equality.",
+          "correspondence": "Lean writes the strict lower bound with the smaller side first. Multiplication by the real power with exponent −ν expresses division by the positive argument raised to ν. The set of excluded shifts has the two source formulas.",
+          "definitions": "Appendix B, p. 15, supplies the hyperbolic integral for K, and (2.17) supplies the weighted tail. The same two square-root shift formulas precede and follow (2.17).",
+          "hypotheses": "The two inequality clauses use real n < 1 and real ν at or above 1 − n + √(2(1 − n)). The equality uses real ν with no threshold. All argument variables are positive.",
+          "reviewer": "site-review-zH5rLPjDlgHqI-afunK_Pt6p_egzyChdzo0oFPquG9k",
+          "scope": "The target covers the entire Conjecture 2.4. Remark 2.5 proposes a derivative inequality toward (2.17), and Open Problem 2.10 concerns an exponentially weighted first-kind integral on (0,x). Both have separate source locators.",
+          "source_statement": "Conjecture 2.4, p. 7, contains (2.17), the sharpness paragraph and the n = 1 equality for all real orders. The English frozen manuscript includes all three."
+        },
+        "dependencies": "The target uses Mathlib real square roots, real powers and Lebesgue set integrals with the constants in Appendix B. The fixed proof cites TrureTuring as a separate theorem of the same proposition.",
+        "domains": "All parameters and arguments are real. The Bessel integral uses u > 0, the tail uses t > x, and the three clauses restrict each argument or witness to be positive. The integration endpoints have zero measure.",
+        "evidence": {
+          "audit_sha256": "0a8dc2c91c4873160abf6b400ffa47ac6c4b2c0b5d08fd7ac977d394bfe26596",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da6cd0eaecd8c731c95daf6444a8590a1f8e79bea4ce509653609e71eca5a33d"
+        },
+        "nonvacuity": "Taking n = 0, ν = 3 and x = 1 satisfies the strict-bound hypotheses. At those parameters β = 0 lies outside the shift set. The equality clause includes ν = 0 and x = 1.",
+        "preparer": "site-publication-3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
+        "reviewer": "site-review-zH5rLPjDlgHqI-afunK_Pt6p_egzyChdzo0oFPquG9k",
+        "source_sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840",
+        "target_digest": "799466d9350b8c13f7c30050b586f4637cbb62af52c328417ca43aa0cddf3a0a"
+      },
       "source": {
         "authors": [
           "Robert E. Gaunt"
@@ -34,7 +58,7 @@
         "revision": "3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
         "sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "799466d9350b8c13f7c30050b586f4637cbb62af52c328417ca43aa0cddf3a0a"
     }
   }
