@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180810-F086-GauntBesselTailConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $n<1$ and $\\nu\\ge 1-n+\\sqrt{2(1-n)}$, prove the strict bound for every $x>0$.\n\n$$\nT_{n,\\nu}(x)>x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x).\n$$\n\nThe bound is sharp in the Bessel order. The identity $K_{-r}(x)=K_r(x)$ gives the same bound with $\\alpha'_{\\nu,n}$. For every real $\\beta\\notin\\{\\alpha_{\\nu,n},\\alpha'_{\\nu,n}\\}$, either\n\n$$\nx^{-\\nu}K_{\\nu+n-\\beta}(x)\n<x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\n$$\n\nholds for all $x>0$, or there is some $y>0$ for which\n\n$$\nT_{n,\\nu}(y)<y^{-\\nu}K_{\\nu+n-\\beta}(y).\n$$\n\nAt $n=1$, prove the equality for every real $\\nu$ and every $x>0$.\n\n$$\nT_{1,\\nu}(x)=x^{-\\nu}K_\\nu(x).\n$$",
+          "title": "Gaunt’s Conjecture 2.4 on the sharp weighted Bessel K tail bound",
+          "value": "The conjecture determines the largest absolute Bessel order that gives a lower bound for the weighted tail uniformly over positive arguments."
+        },
+        "zh": {
+          "statement": "对任意实数 $n<1$ 和 $\\nu\\ge 1-n+\\sqrt{2(1-n)}$，证明对每个 $x>0$ 都有严格下界。\n\n$$\nT_{n,\\nu}(x)>x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x).\n$$\n\n该下界所用的贝塞尔函数阶数是最优的。由 $K_{-r}(x)=K_r(x)$，用 $\\alpha'_{\\nu,n}$ 得到同一下界。对任意实数 $\\beta\\notin\\{\\alpha_{\\nu,n},\\alpha'_{\\nu,n}\\}$，以下两种情形至少成立其一。\n\n$$\nx^{-\\nu}K_{\\nu+n-\\beta}(x)\n<x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\n$$\n\n对所有 $x>0$ 都成立，或存在 $y>0$ 使得\n\n$$\nT_{n,\\nu}(y)<y^{-\\nu}K_{\\nu+n-\\beta}(y).\n$$\n\n在 $n=1$ 时，证明对所有实数 $\\nu$ 和所有 $x>0$ 都有等式。\n\n$$\nT_{1,\\nu}(x)=x^{-\\nu}K_\\nu(x).\n$$",
+          "title": "Gaunt 关于加权贝塞尔 K 尾积分最优下界的猜想 2.4",
+          "value": "该猜想确定了能在所有正自变量上给出加权尾积分下界的最大贝塞尔函数绝对阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert E. Gaunt"
+        ],
+        "locator": "arXiv:1806.00524v2, §2, manuscript and PDF p. 7, Conjecture 2.4, equation (2.17) and the sharpness paragraph immediately after it.",
+        "path": "README.md",
+        "prior_credit": "Gaunt derives the equality at n = 1 in the proof of Theorem 2.1(ii), p. 4, using (B.38). Remark 2.5 on p. 7 sketches the asymptotic argument for the proposed sharp order.",
+        "revision": "3dc8dd777fd83a39cf63648cf702a52b2ead5b59",
+        "sha256": "72d2a29a3db4927cf04233bfaa3223fd556fb236cc062977e33ced6fc00f1840"
+      },
+      "state": "preparing",
+      "target_digest": "799466d9350b8c13f7c30050b586f4637cbb62af52c328417ca43aa0cddf3a0a"
+    }
+  }
 }
